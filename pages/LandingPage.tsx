@@ -27,7 +27,8 @@ import {
 } from 'lucide-react';
 
 const LandingPage: React.FC = () => {
-  const CHECKOUT_URL = "#"; // Link de checkout
+  // Link de checkout oficial solicitado
+  const CHECKOUT_URL = "https://pay.kiwify.com.br/Uu7Vqxx"; 
 
   const pains = [
     {
@@ -359,7 +360,7 @@ const LandingPage: React.FC = () => {
         <div className="max-w-xl mx-auto">
           <div className="flex items-center justify-center space-x-2 mb-8">
             <Calendar size={20} className="text-blue-500" />
-            <span className="text-slate-800 text-xl font-black tracking-tight">AgendaFlow</span>
+            <span className="text-slate-800 text-xl font-black tracking-tight">Agenda<span className="text-blue-600">Flow</span></span>
           </div>
           <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.4em] mb-12">
             Organização • Rapidez • Lucro
