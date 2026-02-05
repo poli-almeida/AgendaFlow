@@ -1,0 +1,7 @@
+{
+  "name": "AgendaFlow",
+  "description": "MVP de organização de agenda para salões de beleza no Brasil. Mobile-first, visual e funcional.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
