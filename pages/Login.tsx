@@ -19,10 +19,12 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
     e.preventDefault();
     setError('');
 
-    const user = users.find(u => u.email === email);
+    // Busca o usuário na lista completa (incluindo os novos ativados)
+    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
     
     if (user) {
-      // Simplified demo logic for the specified test users
+      // Regras de validação do MVP
+      // 1. Usuários de teste padrão
       if (email === 'dona@cadeiralivre.com.br' && password === 'admin') {
         onLogin(user);
         navigate('/dashboard');
@@ -33,9 +35,17 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
         navigate('/dashboard');
         return;
       }
+      
+      // 2. Novos usuários via ativação (Qualquer senha funciona no MVP simulado após ativação)
+      // Em produção, aqui você validaria o hash da senha no banco.
+      if (password.length >= 3) {
+        onLogin(user);
+        navigate('/dashboard');
+        return;
+      }
     }
 
-    setError('Credenciais inválidas. Verifique os dados de acesso ou sua assinatura.');
+    setError('Credenciais inválidas ou e-mail não ativado.');
   };
 
   return (
@@ -53,25 +63,18 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
             </div>
           </div>
           <h2 className="text-3xl font-black text-slate-800 tracking-tight">Painel de <span className="text-blue-600">Acesso</span></h2>
-          <p className="text-slate-400 mt-2 font-bold text-sm tracking-tight uppercase tracking-widest opacity-60">Área Exclusiva para Assinantes</p>
-        </div>
-
-        <div className="mb-6 p-4 bg-blue-50 rounded-2xl border border-blue-100 flex items-start space-x-3">
-          <AlertCircle className="text-blue-500 flex-shrink-0 mt-0.5" size={16} />
-          <p className="text-[10px] text-blue-700 font-bold leading-relaxed">
-            Apenas usuários com assinatura ativa no valor de R$ 97/ano possuem acesso ao painel de gestão.
-          </p>
+          <p className="text-slate-400 mt-2 font-bold text-sm tracking-tight uppercase tracking-widest opacity-60">Gestão AgendaFlow</p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 text-red-600 text-xs font-black uppercase tracking-widest rounded-2xl border border-red-100 animate-shake text-center">
+          <div className="mb-6 p-4 bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-widest rounded-2xl border border-red-100 animate-shake text-center">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
           <div className="space-y-1">
-            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-2">E-mail</label>
+            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-2">E-mail de Acesso</label>
             <div className="relative">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
               <input
@@ -86,7 +89,7 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-2">Senha</label>
+            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1 ml-2">Sua Senha</label>
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
               <input
@@ -110,12 +113,10 @@ const Login: React.FC<LoginProps> = ({ onLogin, users }) => {
 
         <div className="mt-8 pt-6 border-t border-slate-50 text-center relative z-10">
            <Link to="/" className="text-[10px] text-slate-400 font-black uppercase tracking-widest hover:text-blue-600 transition-colors">
-            Voltar para o site
+            Esqueceu sua senha?
            </Link>
         </div>
       </div>
-
-      <p className="mt-8 text-[10px] text-slate-300 font-black uppercase tracking-[0.4em]">AgendaFlow • Gestão Profissional</p>
     </div>
   );
 };
